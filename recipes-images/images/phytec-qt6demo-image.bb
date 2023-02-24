@@ -20,4 +20,6 @@ IMAGE_INSTALL += "\
     \
     ${@bb.utils.contains('DISTRO_FEATURES', 'wayland', 'qtwayland qtwayland-plugins weston weston-init', '', d)} \
     ${@bb.utils.contains('DISTRO_FEATURES', 'x11 wayland', 'weston-xwayland', '', d)} \
+    qtphy \
+    qtphy-service \
 "
