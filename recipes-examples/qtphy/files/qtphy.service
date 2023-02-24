@@ -1,0 +1,11 @@
+[Unit]
+Description=PHYTEC's Qt6 reference demo implementation
+Requires=weston.service
+After=weston.service
+
+[Service]
+Environment=QT_QPA_PLATFORM=wayland QT_IM_MODULE=qtvirtualkeyboard XDG_RUNTIME_DIR=/run/user/0
+ExecStart=/usr/bin/qtphy
+
+[Install]
+WantedBy=graphical.target
