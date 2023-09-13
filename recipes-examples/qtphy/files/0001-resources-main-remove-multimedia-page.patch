@@ -1,0 +1,38 @@
+From cb01201df85c8ad5f272a1c5f03a5ecc256d8a96 Mon Sep 17 00:00:00 2001
+From: Andrej Picej <andrej.picej@norik.com>
+Date: Fri, 1 Sep 2023 09:35:34 +0200
+Subject: [PATCH 1/2] resources: main: remove multimedia page
+
+Multimedia page doesn't work on i.MX93 device. Remove the page for now.
+
+Signed-off-by: Andrej Picej <andrej.picej@norik.com>
+---
+ resources/main.qml | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/resources/main.qml b/resources/main.qml
+index 79cb91b..8374bac 100644
+--- a/resources/main.qml
++++ b/resources/main.qml
+@@ -40,12 +40,12 @@ ApplicationWindow {
+             description: "View images in a gallery"
+             page: "qrc:///pages/image_viewer.qml"
+         }
+-        ListElement {
+-            icon: "\ue8da"
+-            name: "Multimedia"
+-            description: "Play movies with hardware acceleration"
+-            page: "qrc:///pages/multimedia.qml"
+-        }
++        //ListElement {
++        //    icon: "\ue8da"
++        //    name: "Multimedia"
++        //    description: "Play movies with hardware acceleration"
++        //    page: "qrc:///pages/multimedia.qml"
++        //}
+         ListElement {
+             icon: "\ue8d7"
+             name: "RAUC – Update Client"
+-- 
+2.25.1
+
