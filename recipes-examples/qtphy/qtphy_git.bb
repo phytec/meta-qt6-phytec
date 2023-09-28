@@ -5,12 +5,17 @@ LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=ad96fc5ccd38a6b654d43bd52c4724ac"
 
 SRC_URI = " \
-    https://github.com/phytec/${BPN}/releases/download/${PV}/${BPN}-${PV}.tar.gz \
+    git://github.com/phytec/qtphy;protocol=https;branch=main \
     file://${BPN}.service \
 "
-SRC_URI[sha256sum] = "3f21f7520aed2331ca934af04b2f3b47b9395d1eacb070313913c226e84be61a"
+SRCREV = "226e1decf971947896d48dc447a355a7eb6b7823"
 
-inherit qt6-qmake systemd
+PKGV = "${GITPKGVTAG}"
+PV = "0.2.0+git${SRCPV}"
+
+S = "${WORKDIR}/git"
+
+inherit qt6-qmake systemd gitpkgv
 
 PACKAGES =+ "${PN}-service"
 SYSTEMD_SERVICE:${PN}-service = "${BPN}.service"
