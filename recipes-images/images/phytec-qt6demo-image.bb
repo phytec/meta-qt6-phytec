@@ -23,4 +23,5 @@ IMAGE_INSTALL += "\
     ${@bb.utils.contains('DISTRO_FEATURES', 'x11 wayland', 'weston-xwayland', '', d)} \
     qtphy \
     qtphy-service \
+    qtphy-images \
 "
