@@ -24,6 +24,14 @@ PACKAGES =+ "${PN}-service ${PN}-images"
 SYSTEMD_SERVICE:${PN}-service = "${BPN}.service"
 SYSTEMD_PACKAGES = "${PN}-service"
 
+QTPHY_ENV_EXTRA ?= ""
+QTPHY_ENV_EXTRA:mx8-generic-bsp = "QT_SCALE_FACTOR=2"
+
+do_patch[postfuncs] += "parse_systemd_service"
+parse_systemd_service () {
+    sed -i -e 's/@QTPHY_ENV_EXTRA@/${QTPHY_ENV_EXTRA}/g' ${WORKDIR}/${BPN}.service
+}
+
 do_install:append () {
     install -d ${D}${systemd_system_unitdir}
     install -m 0644 ${WORKDIR}/${BPN}.service ${D}${systemd_system_unitdir}
