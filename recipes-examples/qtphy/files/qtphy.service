@@ -4,7 +4,7 @@ Requires=weston.service
 After=weston.service
 
 [Service]
-Environment=QT_QPA_PLATFORM=wayland QT_IM_MODULE=qtvirtualkeyboard XDG_RUNTIME_DIR=/run/user/0
+Environment=QT_QPA_PLATFORM=wayland QT_IM_MODULE=qtvirtualkeyboard XDG_RUNTIME_DIR=/run/user/0 @QTPHY_ENV_EXTRA@
 ExecStart=/usr/bin/qtphy
 
 [Install]
