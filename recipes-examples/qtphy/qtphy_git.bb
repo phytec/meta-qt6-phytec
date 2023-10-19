@@ -20,9 +20,6 @@ SRCREV = "226e1decf971947896d48dc447a355a7eb6b7823"
 PKGV = "${GITPKGVTAG}"
 PV = "0.2.0+git${SRCPV}"
 
-# Remove multimedia page for i.MX93 devices
-SRC_URI:append:mx93-generic-bsp = " file://0001-resources-main-remove-multimedia-page.patch"
-
 S = "${WORKDIR}/git"
 
 inherit qt6-qmake systemd gitpkgv
