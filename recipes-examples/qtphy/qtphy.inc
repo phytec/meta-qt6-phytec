@@ -16,7 +16,7 @@ SRC_URI[image_pcb1.sha256sum] = "8f5511608bbecd3d96c1ed4be9537ee4910fba138dfb5e5
 SRC_URI[image_pcb2.sha256sum] = "bf9e383406ed573ce91ef6486d5c518eb8f4b49c3b7ef34d1a570fe7c3d15122"
 SRC_URI[image_logo.sha256sum] = "a496649e6df34649af8205b0cae64dd617e921a9d9c212e808682474b473df23"
 
-inherit qt6-qmake systemd
+inherit qt6-meson systemd
 
 DEPENDS = "packagegroup-qt6-essentials qtmultimedia"
 
