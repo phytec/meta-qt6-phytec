@@ -26,6 +26,7 @@ SYSTEMD_PACKAGES = "${PN}-service"
 
 QTPHY_ENV_EXTRA ?= ""
 QTPHY_ENV_EXTRA:mx8-generic-bsp = "QT_SCALE_FACTOR=2"
+QTPHY_ENV_EXTRA:mx9-generic-bsp = "QT_SCALE_FACTOR=1.4"
 
 do_patch[postfuncs] += "parse_systemd_service"
 parse_systemd_service () {
