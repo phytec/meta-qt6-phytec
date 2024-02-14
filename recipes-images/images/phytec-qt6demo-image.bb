@@ -3,11 +3,6 @@ require recipes-images/images/phytec-headless-image.bb
 SUMMARY = "This image is designed to show development of a Qt demo \
            running as an application on wayland."
 
-inherit populate_sdk populate_sdk_qt6_base
-
-TOOLCHAIN_HOST_TASK:append = " nativesdk-packagegroup-qt6-toolchain-host"
-TOOLCHAIN_TARGET_TASK:append = " packagegroup-qt6-modules"
-
 IMAGE_FEATURES += "\
     splash \
     ssh-server-openssh \
