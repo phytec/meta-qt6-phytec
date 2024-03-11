@@ -11,7 +11,6 @@ SRC_URI:append = " \
     https://download.phytec.de/Software/Linux/Applications/Media/phytec_logo_medium.png;name=image_logo \
     file://${BPN}.service \
 "
-SRC_URI:append:mx8-generic-bsp = "file://${BPN}.conf"
 SRC_URI:append:mx93-generic-bsp = "file://${BPN}.conf"
 SRC_URI[caminandes_3.sha256sum] = "54f8ac10627c4d3d4c0e1ee67062ce969ea5ce9a78df99f6f33818ca993aa067"
 SRC_URI[image_pcb1.sha256sum] = "8f5511608bbecd3d96c1ed4be9537ee4910fba138dfb5e5a464f1b3e4bbb41bc"
@@ -56,22 +55,17 @@ do_install:append () {
         install -Dm 0644 $f ${D}${datadir}/${BPN}/videos/
     done
 }
-do_install:append:mx8-generic-bsp () {
-    install -Dm 0644 ${WORKDIR}/${BPN}.conf "${D}${ROOT_HOME}/.config/PHYTEC Messtechnik GmbH/${BPN}.conf"
-}
 do_install:append:mx93-generic-bsp () {
     install -Dm 0644 ${WORKDIR}/${BPN}.conf "${D}${ROOT_HOME}/.config/PHYTEC Messtechnik GmbH/${BPN}.conf"
 }
 
-FILES:${PN}:append:mx8-generic-bsp = " \
-    ${ROOT_HOME}/.config/* \
-"
 FILES:${PN}:append:mx93-generic-bsp = " \
     ${ROOT_HOME}/.config/* \
 "
 FILES:${PN}-service += " \
     ${systemd_system_unitdir}/${BPN}.service \
 "
+
 FILES:${PN}-images += " \
     ${datadir}/${BPN}/images/* \
     ${datadir}/${BPN}/videos/* \
