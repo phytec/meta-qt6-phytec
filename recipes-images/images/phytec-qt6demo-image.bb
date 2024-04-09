@@ -30,3 +30,5 @@ IMAGE_INSTALL += "\
     qtphy-service \
     qtphy-images \
 "
+
+SYSTEMD_DEFAULT_TARGET = "graphical.target"
