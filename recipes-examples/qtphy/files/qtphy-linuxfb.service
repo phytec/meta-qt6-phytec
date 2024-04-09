@@ -1,0 +1,11 @@
+[Unit]
+Description=PHYTEC's Qt6 reference demo implementation
+
+[Service]
+Environment=QT_QPA_PLATFORM=linuxfb QT_IM_MODULE=qtvirtualkeyboard @QTPHY_ENV_EXTRA@
+User=root
+WorkingDirectory=~
+ExecStart=/usr/bin/qtphy
+
+[Install]
+WantedBy=graphical.target

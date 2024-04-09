@@ -9,7 +9,7 @@ SRC_URI:append = " \
     https://download.phytec.de/Software/Linux/Applications/Media/IMG_7942.JPG;name=image_pcb1 \
     https://download.phytec.de/Software/Linux/Applications/Media/IMG_8004.JPG;name=image_pcb2 \
     https://download.phytec.de/Software/Linux/Applications/Media/phytec_logo_medium.png;name=image_logo \
-    file://${BPN}.service \
+    file://${BPN}-${QTPHY_BACKEND}.service \
 "
 SRC_URI:append:mx8-generic-bsp = "file://${BPN}.conf"
 SRC_URI[caminandes_3.sha256sum] = "54f8ac10627c4d3d4c0e1ee67062ce969ea5ce9a78df99f6f33818ca993aa067"
@@ -25,17 +25,19 @@ PACKAGES =+ "${PN}-service ${PN}-images"
 SYSTEMD_SERVICE:${PN}-service = "${BPN}.service"
 SYSTEMD_PACKAGES = "${PN}-service"
 
+QTPHY_BACKEND = "${@bb.utils.contains('DISTRO_FEATURES', 'wayland', 'wayland', 'linuxfb', d)}"
+
 QTPHY_ENV_EXTRA ?= ""
 QTPHY_ENV_EXTRA:mx8-generic-bsp = "QT_SCALE_FACTOR=2"
 
 do_patch[postfuncs] += "parse_systemd_service"
 parse_systemd_service () {
-    sed -i -e 's/@QTPHY_ENV_EXTRA@/${QTPHY_ENV_EXTRA}/g' ${WORKDIR}/${BPN}.service
+    sed -i -e 's/@QTPHY_ENV_EXTRA@/${QTPHY_ENV_EXTRA}/g' ${WORKDIR}/${BPN}-${QTPHY_BACKEND}.service
 }
 
 do_install:append () {
     install -d ${D}${systemd_system_unitdir}
-    install -m 0644 ${WORKDIR}/${BPN}.service ${D}${systemd_system_unitdir}
+    install -m 0644 ${WORKDIR}/${BPN}-${QTPHY_BACKEND}.service ${D}${systemd_system_unitdir}/${BPN}.service
 
     # Images from qtphy repo
     install -d ${D}${datadir}/${BPN}/images
@@ -62,7 +64,7 @@ FILES:${PN}:append:mx8-generic-bsp = " \
     ${ROOT_HOME}/.config/* \
 "
 FILES:${PN}-service += " \
-    ${systemd_system_unitdir}/${BPN}.service \
+    ${systemd_system_unitdir}/${BPN}-${QTPHY_BACKEND}.service \
 "
 FILES:${PN}-images += " \
     ${datadir}/${BPN}/images/* \
@@ -74,7 +76,7 @@ RDEPENDS:${PN} += " \
     ${@bb.utils.contains('DISTRO_FEATURES', 'wayland', 'qtwayland', '', d)} \
     qtvirtualkeyboard \
 "
-RDEPENDS:${PN}-service += " \
+RDEPENDS:${PN}-service:append:wayland = " \
     weston \
     weston-init \
 "
