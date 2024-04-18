@@ -5,6 +5,8 @@ SUMMARY = "This image is designed to show development of a Qt demo \
 
 inherit populate_sdk_qt6_base
 
+inherit populate_sdk_qt6
+
 IMAGE_FEATURES += "\
     splash \
     ssh-server-openssh \
