@@ -30,14 +30,10 @@ QTPHY_ENV_EXTRA:mx8-generic-bsp = "QT_SCALE_FACTOR=2"
 QTPHY_ENV_EXTRA:phyboard-nash = "QT_SCALE_FACTOR=2"
 QTPHY_ENV_EXTRA:phyboard-segin-imx93 = "QT_SCALE_FACTOR=1.4"
 
-do_patch[postfuncs] += "parse_systemd_service"
-parse_systemd_service () {
-    sed -i -e 's/@QTPHY_ENV_EXTRA@/${QTPHY_ENV_EXTRA}/g' ${WORKDIR}/${BPN}.service
-}
-
 do_install:append () {
     install -d ${D}${systemd_system_unitdir}
     install -m 0644 ${WORKDIR}/${BPN}.service ${D}${systemd_system_unitdir}
+    sed -i -e 's/@QTPHY_ENV_EXTRA@/${QTPHY_ENV_EXTRA}/g' ${D}${systemd_system_unitdir}/${BPN}.service
 
     # Images from qtphy repo
     install -d ${D}${datadir}/${BPN}/images
@@ -81,3 +77,5 @@ RDEPENDS:${PN}-service += " \
     weston \
     weston-init \
 "
+
+PACKAGE_ARCH = "${MACHINE_ARCH}"
