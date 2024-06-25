@@ -34,12 +34,12 @@ do_fetch[vardeps] += "QTPHY_ENV_EXTRA"
 
 do_patch[postfuncs] += "parse_systemd_service"
 parse_systemd_service () {
-    sed -i -e 's/@QTPHY_ENV_EXTRA@/${QTPHY_ENV_EXTRA}/g' ${WORKDIR}/${BPN}.service
+    sed -i -e 's/@QTPHY_ENV_EXTRA@/${QTPHY_ENV_EXTRA}/g' ${UNPACKDIR}/${BPN}.service
 }
 
 do_install:append () {
     install -d ${D}${systemd_system_unitdir}
-    install -m 0644 ${WORKDIR}/${BPN}.service ${D}${systemd_system_unitdir}
+    install -m 0644 ${UNPACKDIR}/${BPN}.service ${D}${systemd_system_unitdir}
 
     # Images from qtphy repo
     install -d ${D}${datadir}/${BPN}/images
@@ -48,18 +48,19 @@ do_install:append () {
     done
 
     # Images from phytec download server
-    for f in ${WORKDIR}/*.JPG ${WORKDIR}/*.png; do \
+    for f in ${UNPACKDIR}/*.JPG ${UNPACKDIR}/*.png; do \
         install -Dm 0644 $f ${D}${datadir}/${BPN}/images/
     done
 
     # Videos from phytec download server
     install -d ${D}${datadir}/${BPN}/videos
-    for f in ${WORKDIR}/*.webm; do \
+    for f in ${UNPACKDIR}/*.webm; do \
         install -Dm 0644 $f ${D}${datadir}/${BPN}/videos/
     done
 }
+
 do_install:append:mx93-generic-bsp () {
-    install -Dm 0644 ${WORKDIR}/${BPN}.conf "${D}${ROOT_HOME}/.config/PHYTEC Messtechnik GmbH/${BPN}.conf"
+    install -Dm 0644 ${UNPACKDIR}/${BPN}.conf "${D}${ROOT_HOME}/.config/PHYTEC Messtechnik GmbH/${BPN}.conf"
 }
 
 FILES:${PN}:append:mx93-generic-bsp = " \
