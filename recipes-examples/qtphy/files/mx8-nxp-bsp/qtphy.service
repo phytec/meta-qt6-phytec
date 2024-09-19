@@ -1,0 +1,13 @@
+[Unit]
+Description=PHYTEC's Qt6 reference demo implementation
+Requires=weston.service
+After=weston.service
+
+[Service]
+Environment=QT_QPA_PLATFORM=wayland WAYLAND_DISPLAY=/run/wayland-0 @QTPHY_ENV_EXTRA@
+User=weston
+WorkingDirectory=~
+ExecStart=/usr/bin/qtphy
+
+[Install]
+WantedBy=graphical.target
