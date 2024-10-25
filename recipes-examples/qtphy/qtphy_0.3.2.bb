@@ -1,6 +1,6 @@
 require qtphy.inc
 
 SRC_URI = "https://github.com/phytec/${BPN}/releases/download/${PV}/${BPN}-${PV}.tar.gz"
-SRC_URI[sha256sum] = "4ae93a7e5dd3a89cf768739b770c273ac5770f2a45da99ee65d0c75323447c16"
+SRC_URI[sha256sum] = "6ba3985351d721997dfe3916ebd51ee4d8295a67791b44721029dfbf3599c163"
 
 UPSTREAM_CHECK_URI = "https://github.com/phytec/qtphy/releases"
