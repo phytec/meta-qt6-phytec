@@ -8,6 +8,8 @@ Environment=QT_QPA_PLATFORM=wayland WAYLAND_DISPLAY=/run/wayland-0 @QTPHY_ENV_EX
 User=weston
 WorkingDirectory=~
 ExecStart=/usr/bin/qtphy
+# Select default pulseaudio sink
+ExecStartPre=/usr/bin/select_pa_sink.sh
 
 [Install]
 WantedBy=graphical.target
