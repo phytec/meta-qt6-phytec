@@ -1,0 +1,5 @@
+#Assign VPU and CMA devices to "video" group.
+SUBSYSTEM=="mxc_hantro_845", KERNEL=="mxc_hantro", GROUP="video", MODE="0660"
+SUBSYSTEM=="mxc_hantro_vc8000e", KERNEL=="mxc_hantro_vc8000e", GROUP="video", MODE="0660"
+SUBSYSTEM=="dma_heap", KERNEL=="linux,cma", GROUP="video", MODE="0660"
+SUBSYSTEM=="dma_heap", KERNEL=="linux,cma-uncached", GROUP="video", MODE="0660"
