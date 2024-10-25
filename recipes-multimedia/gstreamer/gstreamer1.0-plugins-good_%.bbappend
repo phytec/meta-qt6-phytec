@@ -15,4 +15,6 @@ PACKAGECONFIG[qt6] = "-Dqt6=enabled,-Dqt6=disabled,qtbase qtdeclarative qtbase-n
 
 PACKAGECONFIG:append:mx8-nxp-bsp = " qt6"
 
+CXXFLAGS += " -I${WORKDIR}/recipe-sysroot${includedir}/QtGui/6.7.0/QtGui"
+
 MESON_CROSS_FILE:class-target:append = "${@bb.utils.contains('PACKAGECONFIG', 'qt6', ' --cross ${WORKDIR}/meson-qt6.cross', '', d)}"
