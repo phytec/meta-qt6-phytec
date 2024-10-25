@@ -34,6 +34,8 @@ do_fetch[vardeps] += "QTPHY_ENV_EXTRA"
 
 PACKAGECONFIG[qmlsink] = "-Dqmlsink=enabled,-Dqmlsink=disabled, gstreamer1.0-plugins-good"
 
+PACKAGECONFIG:append:mx8-nxp-bsp = " qmlsink"
+
 do_patch[postfuncs] += "parse_systemd_service"
 parse_systemd_service () {
     sed -i -e 's/@QTPHY_ENV_EXTRA@/${QTPHY_ENV_EXTRA}/g' ${WORKDIR}/${BPN}.service
