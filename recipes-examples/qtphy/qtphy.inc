@@ -90,8 +90,7 @@ RDEPENDS:${PN} += " \
     qtvirtualkeyboard \
 "
 RDEPENDS:${PN}-service += " \
-    weston \
-    weston-init \
+    ${@bb.utils.contains('DISTRO_FEATURES', 'wayland', 'weston-init', '', d)} \
 "
 
 PACKAGE_ARCH = "${MACHINE_ARCH}"
