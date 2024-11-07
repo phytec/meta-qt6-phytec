@@ -87,6 +87,7 @@ RDEPENDS:${PN} += " \
     qtmultimedia \
     ${@bb.utils.contains('DISTRO_FEATURES', 'wayland', 'qtwayland', '', d)} \
     qtvirtualkeyboard \
+    liberation-fonts \
 "
 RDEPENDS:${PN}-service += " \
     ${@bb.utils.contains('DISTRO_FEATURES', 'wayland', 'weston-init', '', d)} \
