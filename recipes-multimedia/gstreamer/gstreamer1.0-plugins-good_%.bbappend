@@ -14,6 +14,7 @@ EOF
 PACKAGECONFIG[qt6] = "-Dqt6=enabled,-Dqt6=disabled,qtbase qtdeclarative qtbase-native qttools-native ${QT6WAYLANDDEPENDS}"
 
 PACKAGECONFIG:append:mx8-nxp-bsp = " qt6"
+PACKAGECONFIG:append:mx6-generic-bsp = " qt6"
 
 CXXFLAGS += " -I${WORKDIR}/recipe-sysroot${includedir}/QtGui/6.7.0/QtGui"
 
