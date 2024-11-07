@@ -12,6 +12,7 @@ SRC_URI:append = " \
     file://${BPN}.service \
 "
 SRC_URI:append:mx8-nxp-bsp = "file://select_pa_sink.sh"
+SRC_URI:append:mx6-generic-bsp = "file://select_pa_sink.sh"
 SRC_URI:append:mx93-generic-bsp = "file://${BPN}.conf"
 SRC_URI[caminandes_3.sha256sum] = "54f8ac10627c4d3d4c0e1ee67062ce969ea5ce9a78df99f6f33818ca993aa067"
 SRC_URI[image_pcb1.sha256sum] = "8f5511608bbecd3d96c1ed4be9537ee4910fba138dfb5e5a464f1b3e4bbb41bc"
@@ -69,6 +70,10 @@ do_install:append:mx93-generic-bsp () {
 }
 
 do_install:append:mx8-nxp-bsp () {
+    install -m 0755 ${WORKDIR}/select_pa_sink.sh ${D}/${bindir}/select_pa_sink.sh
+}
+
+do_install:append:mx6-generic-bsp () {
     install -m 0755 ${WORKDIR}/select_pa_sink.sh ${D}/${bindir}/select_pa_sink.sh
 }
 
