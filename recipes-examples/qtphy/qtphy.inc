@@ -13,6 +13,11 @@ SRC_URI:append = " \
 "
 SRC_URI:append:mx8-nxp-bsp = "file://select_pa_sink.sh"
 SRC_URI:append:mx6-generic-bsp = "file://select_pa_sink.sh"
+SRC_URI:append:mx6-generic-bsp = " \
+    https://git.phytec.de/phyRDKDemo/plain/media/caminandes.webm;name=caminandes \
+    file://0001-pages-multimedia-Set-caminandes.webm-as-selectedFile.patch \
+"
+SRC_URI[caminandes.sha256sum] = "50a157a981e47e0efb57e8a73eb40541ddb8a2a75e656c05c3ec802a301f287a"
 SRC_URI:append:mx93-generic-bsp = "file://${BPN}.conf"
 SRC_URI[caminandes_3.sha256sum] = "54f8ac10627c4d3d4c0e1ee67062ce969ea5ce9a78df99f6f33818ca993aa067"
 SRC_URI[image_pcb1.sha256sum] = "8f5511608bbecd3d96c1ed4be9537ee4910fba138dfb5e5a464f1b3e4bbb41bc"
