@@ -36,6 +36,7 @@ do_fetch[vardeps] += "QTPHY_ENV_EXTRA"
 PACKAGECONFIG[qmlsink] = "-Dqmlsink=enabled,-Dqmlsink=disabled, gstreamer1.0-plugins-good"
 
 PACKAGECONFIG:append:mx8-nxp-bsp = " qmlsink"
+PACKAGECONFIG:append:mx6-generic-bsp = " qmlsink"
 
 do_patch[postfuncs] += "parse_systemd_service"
 parse_systemd_service () {
