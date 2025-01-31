@@ -4,3 +4,5 @@
 PACKAGECONFIG_GRAPHICS:am62xx = "gles2 eglfs gbm kms"
 PACKAGECONFIG_GRAPHICS:am62axx = "gles2 eglfs gbm kms"
 PACKAGECONFIG_GRAPHICS:j721s2 = "gles2 eglfs gbm kms"
+PACKAGECONFIG_GRAPHICS:mx91-generic-bsp = "gbm kms"
+PACKAGECONFIG_GRAPHICS:mx93-generic-bsp = "gbm kms"
