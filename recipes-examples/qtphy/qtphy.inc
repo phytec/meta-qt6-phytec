@@ -37,6 +37,7 @@ QTPHY_ENV_EXTRA:mx8-generic-bsp = "QT_SCALE_FACTOR=2"
 QTPHY_ENV_EXTRA:mx6-generic-bsp = "QT_SCALE_FACTOR=1.4"
 QTPHY_ENV_EXTRA:phyboard-nash = "QT_SCALE_FACTOR=2"
 QTPHY_ENV_EXTRA:phyboard-segin-imx93 = "QT_SCALE_FACTOR=1.4"
+QTPHY_ENV_EXTRA:phyboard-segin-imx91 = "QT_SCALE_FACTOR=1.4"
 
 do_fetch[vardeps] += "QTPHY_ENV_EXTRA"
 
