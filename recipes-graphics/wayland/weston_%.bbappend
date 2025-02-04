@@ -13,6 +13,3 @@ do_install:append () {
 FILES:${PN} += " \
     ${nonarch_base_libdir}/udev/rules.d/90-weston.rules \
 "
-
-PACKAGECONFIG:remove:mx91-generic-bsp = "egl"
-SIMPLECLIENTS:mx91-generic-bsp = "damage"
