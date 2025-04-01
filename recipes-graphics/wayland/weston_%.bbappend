@@ -6,7 +6,7 @@ SRC_URI:append = " \
 
 do_install:append () {
     install -d ${D}${nonarch_base_libdir}/udev/rules.d/
-    install -m 0644 ${WORKDIR}/90-weston.rules \
+    install -m 0644 ${UNPACKDIR}/90-weston.rules \
                     ${D}${nonarch_base_libdir}/udev/rules.d/
 }
 
