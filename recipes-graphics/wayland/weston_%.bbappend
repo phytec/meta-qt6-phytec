@@ -13,3 +13,6 @@ do_install:append () {
 FILES:${PN} += " \
     ${nonarch_base_libdir}/udev/rules.d/90-weston.rules \
 "
+
+PACKAGECONFIG:remove:am62lxx = "egl"
+SIMPLECLIENTS:am62lxx = "damage"
