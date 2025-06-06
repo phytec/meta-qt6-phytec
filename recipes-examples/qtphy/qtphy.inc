@@ -34,6 +34,7 @@ SYSTEMD_SERVICE:${PN}-service = "${BPN}.service"
 SYSTEMD_PACKAGES = "${PN}-service"
 
 QTPHY_ENV_EXTRA ?= ""
+QTPHY_ENV_EXTRA:am62lx-libra = "QT_SCALE_FACTOR=2"
 QTPHY_ENV_EXTRA:mx8-generic-bsp = "QT_SCALE_FACTOR=2"
 QTPHY_ENV_EXTRA:mx6-generic-bsp = "QT_SCALE_FACTOR=1.4"
 QTPHY_ENV_EXTRA:phyboard-nash = "QT_SCALE_FACTOR=2"
