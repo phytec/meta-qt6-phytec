@@ -11,7 +11,6 @@ IMAGE_FEATURES += "\
     splash \
     ssh-server-openssh \
     hwcodecs \
-    qtcreator-debug \
     ${@bb.utils.contains('DISTRO_FEATURES', 'wayland', 'weston', '', d)} \
 "
 
