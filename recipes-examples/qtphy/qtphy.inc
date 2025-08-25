@@ -78,7 +78,7 @@ do_install:append () {
 }
 
 do_install:append:mx91-generic-bsp () {
-    install -Dm 0644 ${WORKDIR}/${BPN}.conf "${D}${ROOT_HOME}/.config/PHYTEC Messtechnik GmbH/${BPN}.conf"
+    install -Dm 0644 ${UNPACKDIR}/${BPN}.conf "${D}${ROOT_HOME}/.config/PHYTEC Messtechnik GmbH/${BPN}.conf"
 }
 
 do_install:append:mx93-generic-bsp () {
@@ -86,15 +86,15 @@ do_install:append:mx93-generic-bsp () {
 }
 
 do_install:append:mx8-nxp-bsp () {
-    install -m 0755 ${WORKDIR}/select_pa_sink.sh ${D}/${bindir}/select_pa_sink.sh
+    install -m 0755 ${UNPACKDIR}/select_pa_sink.sh ${D}/${bindir}/select_pa_sink.sh
 }
 
 do_install:append:mx6-generic-bsp () {
-    install -m 0755 ${WORKDIR}/select_pa_sink.sh ${D}/${bindir}/select_pa_sink.sh
+    install -m 0755 ${UNPACKDIR}/select_pa_sink.sh ${D}/${bindir}/select_pa_sink.sh
 }
 
 do_install:append:am62lxx () {
-    install -Dm 0644 ${WORKDIR}/${BPN}.conf "${D}${ROOT_HOME}/.config/PHYTEC Messtechnik GmbH/${BPN}.conf"
+    install -Dm 0644 ${UNPACKDIR}/${BPN}.conf "${D}${ROOT_HOME}/.config/PHYTEC Messtechnik GmbH/${BPN}.conf"
 }
 
 FILES:${PN}:append:mx91-generic-bsp = " \
