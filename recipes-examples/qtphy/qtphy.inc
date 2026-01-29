@@ -86,11 +86,11 @@ do_install:append:mx93-generic-bsp () {
 }
 
 do_install:append:mx8-nxp-bsp () {
-    install -m 0755 ${WORKDIR}/select_pa_sink.sh ${D}/${bindir}/select_pa_sink.sh
+    install -Dm 0755 ${WORKDIR}/select_pa_sink.sh ${D}${bindir}/select_pa_sink.sh
 }
 
 do_install:append:mx6-generic-bsp () {
-    install -m 0755 ${WORKDIR}/select_pa_sink.sh ${D}/${bindir}/select_pa_sink.sh
+    install -Dm 0755 ${WORKDIR}/select_pa_sink.sh ${D}${bindir}/select_pa_sink.sh
 }
 
 do_install:append:am62lxx () {
