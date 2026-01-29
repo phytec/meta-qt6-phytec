@@ -103,6 +103,12 @@ FILES:${PN}:append:mx91-generic-bsp = " \
 FILES:${PN}:append:mx93-generic-bsp = " \
     ${ROOT_HOME}/.config/* \
 "
+FILES:${PN}:append:mx8-nxp-bsp = " \
+    ${bindir}/select_pa_sink.sh \
+"
+FILES:${PN}:append:mx6-generic-bsp = " \
+    ${bindir}/select_pa_sink.sh \
+"
 FILES:${PN}:append:am62lxx = " \
     ${ROOT_HOME}/.config/* \
 "
