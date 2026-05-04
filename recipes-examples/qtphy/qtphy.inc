@@ -30,6 +30,12 @@ inherit qt6-meson systemd
 
 DEPENDS = "packagegroup-qt6-essentials qtmultimedia"
 
+# Fix meson not finding the Qt build tools (moc, uic, rcc) in
+# cross-compilation setups. See: https://github.com/mesonbuild/meson/issues/13018
+do_configure:prepend:class-target() {
+    export PATH=${STAGING_DIR_NATIVE}${libexecdir}:$PATH
+}
+
 PACKAGES =+ "${PN}-service ${PN}-images"
 SYSTEMD_SERVICE:${PN}-service = "${BPN}.service"
 SYSTEMD_PACKAGES = "${PN}-service"
