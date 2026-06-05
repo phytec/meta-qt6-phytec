@@ -12,6 +12,7 @@ GRAPHICS_NO_X11 = "\
     linuxfb \
 "
 
+PACKAGECONFIG_GRAPHICS:am57xx = "${GRAPHICS_NO_X11}"
 PACKAGECONFIG_GRAPHICS:am62xx = "${GRAPHICS_NO_X11}"
 PACKAGECONFIG_GRAPHICS:am62axx = "${@bb.utils.contains('DISTRO_FEATURES', 'x11', 'xcb', '', d)} wayland no-opengl linuxfb"
 PACKAGECONFIG_GRAPHICS:am62lxx = "${@bb.utils.contains('DISTRO_FEATURES', 'x11', 'xcb', '', d)} wayland no-opengl linuxfb"
