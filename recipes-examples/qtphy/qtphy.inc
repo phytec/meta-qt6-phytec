@@ -11,6 +11,10 @@ SRC_URI:append = " \
     https://download.phytec.de/Software/Linux/Applications/Media/phytec_logo_medium.png;name=image_logo \
     file://${BPN}.service \
 "
+SRC_URI:append:am57xx = " \
+    https://git.phytec.de/phyRDKDemo/plain/media/caminandes.webm;name=caminandes \
+    file://0001-pages-multimedia-Set-caminandes.webm-as-selectedFile.patch \
+"
 SRC_URI:append:mx8-nxp-bsp = "file://select_pa_sink.sh"
 SRC_URI:append:mx6-generic-bsp = "file://select_pa_sink.sh"
 SRC_URI:append:mx6-generic-bsp = " \
