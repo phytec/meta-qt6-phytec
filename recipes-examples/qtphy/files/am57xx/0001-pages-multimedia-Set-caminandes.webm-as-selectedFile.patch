@@ -1,0 +1,45 @@
+From 23c61ef82185f526d57035bb55a33539814ddc35 Mon Sep 17 00:00:00 2001
+From: Primoz Fiser <primoz.fiser@norik.com>
+Date: Tue, 5 Nov 2024 14:33:23 +0100
+Subject: [PATCH] pages: multimedia: Set caminandes.webm as selectedFile
+
+On i.MX6, set caminandes.webm (VP8 480p) as default selectedFile due to
+performance issues with the default caminandes_3 video (VP9 720p).
+
+Upstream-Status: Inappropriate [workaround]
+
+Signed-off-by: Primoz Fiser <primoz.fiser@norik.com>
+---
+ resources/pages/multimedia.qml         | 2 +-
+ resources/pages/multimedia_qmlsink.qml | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/resources/pages/multimedia.qml b/resources/pages/multimedia.qml
+index 674b28f3dc9e..a6cf974d7132 100644
+--- a/resources/pages/multimedia.qml
++++ b/resources/pages/multimedia.qml
+@@ -84,7 +84,7 @@ Page {
+ 
+     PhyFileDialog {
+         id: fileDialog
+-        selectedFile: "file:///usr/share/qtphy/videos/caminandes_3_llamigos_720p_vp9.webm"
++        selectedFile: "file:///usr/share/qtphy/videos/caminandes.webm"
+         nameFilters: ["*.webm", "*.mp4"]
+ 
+         Component.onCompleted: {
+diff --git a/resources/pages/multimedia_qmlsink.qml b/resources/pages/multimedia_qmlsink.qml
+index a7d040ee22fe..ba0eec9b6734 100644
+--- a/resources/pages/multimedia_qmlsink.qml
++++ b/resources/pages/multimedia_qmlsink.qml
+@@ -128,7 +128,7 @@ Page {
+ 
+     PhyFileDialog {
+         id: fileDialog
+-        selectedFile: "file:///usr/share/qtphy/videos/caminandes_3_llamigos_720p_vp9.webm"
++        selectedFile: "file:///usr/share/qtphy/videos/caminandes.webm"
+         nameFilters: ["*.webm", "*.mp4"]
+         onSelectedFileChanged:
+             multimediaGST.setupNewPipeline(fileDialog.selectedFile)
+-- 
+2.34.1
+
