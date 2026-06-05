@@ -11,6 +11,7 @@ SRC_URI:append = " \
     https://download.phytec.de/Software/Linux/Applications/Media/phytec_logo_medium.png;name=image_logo \
     file://${BPN}.service \
 "
+SRC_URI:append:am57xx = "file://select_pa_sink.sh"
 SRC_URI:append:am57xx = " \
     https://git.phytec.de/phyRDKDemo/plain/media/caminandes.webm;name=caminandes \
     file://0001-pages-multimedia-Set-caminandes.webm-as-selectedFile.patch \
@@ -86,6 +87,10 @@ do_install:append () {
     for f in ${UNPACKDIR}/*.webm; do \
         install -Dm 0644 $f ${D}${datadir}/${BPN}/videos/
     done
+}
+
+do_install:append:am57xx () {
+    install -Dm 0755 ${WORKDIR}/select_pa_sink.sh ${D}${bindir}/select_pa_sink.sh
 }
 
 do_install:append:mx91-generic-bsp () {
