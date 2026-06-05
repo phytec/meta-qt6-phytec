@@ -35,6 +35,7 @@ SYSTEMD_SERVICE:${PN}-service = "${BPN}.service"
 SYSTEMD_PACKAGES = "${PN}-service"
 
 QTPHY_ENV_EXTRA ?= ""
+QTPHY_ENV_EXTRA:am57xx = "QT_SCALE_FACTOR=1.4"
 QTPHY_ENV_EXTRA:phyflex-libra-rdk = "QT_SCALE_FACTOR=2"
 QTPHY_ENV_EXTRA:mx8-generic-bsp = "QT_SCALE_FACTOR=2"
 QTPHY_ENV_EXTRA:mx6-generic-bsp = "QT_SCALE_FACTOR=1.4"
