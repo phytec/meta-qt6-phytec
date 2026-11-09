@@ -1,0 +1,90 @@
+From 1ad85b1c6f4ce3b357875af490f77440b90ea8fa Mon Sep 17 00:00:00 2001
+From: Primoz Fiser <primoz.fiser@norik.com>
+Date: Mon, 9 Nov 2026 09:09:31 +0100
+Subject: [PATCH] qt, environment: sysroot-prefix pkg-config includedir for
+ private headers
+
+Backport of upstream meson commits 78e42726c500 ("environment: add
+get_sys_root_path") and b6c836d0c7b3 ("dependencies: add sysroot path
+to Qt include and library paths"), merged upstream after this meson
+1.10.2 release and not yet part of any released meson version.
+
+freedesktop.org pkg-config does not apply PKG_CONFIG_SYSROOT_DIR to
+`pkg-config --variable=<name>` queries - only to the -I/-L flags it
+derives from a .pc file's Cflags:/Libs: fields. QtPkgConfigDependency
+queries includedir this way to locate a module's private headers, so
+on a cross build the returned path is whatever the native/host
+pkg-config environment resolves, unprefixed. Meson then probes that
+literal path on the real build-host filesystem, which can silently
+pick up build-host Qt headers instead of the target sysroot's - and
+under a poison-system-directories-enabled host compiler, hard-fails
+with "include location ... is unsafe for cross-compilation".
+
+Add Environment.get_sys_root_path() (prefixing a path with sys_root
+unless it is already inside it, matching the equivalent logic already
+used by the python dependency) and use it for the Qt includedir
+lookup.
+
+Upstream-Status: Backport [https://github.com/mesonbuild/meson/pull/16238]
+Signed-off-by: Primoz Fiser <primoz.fiser@norik.com>
+---
+ mesonbuild/dependencies/qt.py |  2 ++
+ mesonbuild/environment.py     | 11 ++++++++++-
+ 2 files changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/mesonbuild/dependencies/qt.py b/mesonbuild/dependencies/qt.py
+index c245e5c8c5ee..e36567868b01 100644
+--- a/mesonbuild/dependencies/qt.py
++++ b/mesonbuild/dependencies/qt.py
+@@ -190,7 +190,9 @@ class QtPkgConfigDependency(_QtBase, PkgConfigDependency, metaclass=abc.ABCMeta)
+                 self.is_found = False
+                 return
+             if self.private_headers:
++                # fd.o pkg-config does not apply PKG_CONFIG_SYSROOT_DIR to variables.
+                 qt_inc_dir = mod.get_variable(pkgconfig='includedir')
++                qt_inc_dir = self.env.get_sys_root_path(self.for_machine, qt_inc_dir)
+                 mod_private_dir = os.path.join(qt_inc_dir, 'Qt' + m)
+                 if not os.path.isdir(mod_private_dir):
+                     # At least some versions of homebrew don't seem to set this
+diff --git a/mesonbuild/environment.py b/mesonbuild/environment.py
+index 535ce51a5be4..4052dfb935eb 100644
+--- a/mesonbuild/environment.py
++++ b/mesonbuild/environment.py
+@@ -6,6 +6,7 @@ from __future__ import annotations
+
+ import itertools
+ import os, re
++from pathlib import Path
+ import typing as T
+ import collections
+
+@@ -18,11 +19,12 @@ from . import options
+ from .mesonlib import (
+     MesonException, MachineChoice, Popen_safe, PerMachine,
+     PerMachineDefaultable, PerThreeMachineDefaultable, split_args,
+-    MesonBugException
++    MesonBugException, path_is_in_root
+ )
+ from .options import OptionKey
+ from . import mlog
+ from .programs import ExternalProgram
++from .scripts import destdir_join
+
+ from .envconfig import (
+     BinaryTable, MachineInfo, Properties, CMakeVariables,
+@@ -430,6 +432,13 @@ class Environment:
+     def is_cross_build(self, when_building_for: MachineChoice = MachineChoice.HOST) -> bool:
+         return self.coredata.is_cross_build(when_building_for)
+
++    def get_sys_root_path(self, for_machine: MachineChoice, path: str) -> str:
++        """Prefix path with the sys_root property, unless it is already inside it."""
++        sysroot = self.properties[for_machine].get_sys_root()
++        if path and sysroot and not path_is_in_root(Path(path), Path(sysroot)):
++            path = destdir_join(sysroot, path)
++        return path
++
+     def dump_coredata(self) -> str:
+         return coredata.save(self.coredata, self.get_build_dir())
+
+--
+2.34.1
