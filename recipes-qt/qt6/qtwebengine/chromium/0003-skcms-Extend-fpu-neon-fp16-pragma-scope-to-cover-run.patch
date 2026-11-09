@@ -1,0 +1,69 @@
+From d9900dbe0a2c8fa1b53e814adeffc114ae0cf5b2 Mon Sep 17 00:00:00 2001
+From: Primoz Fiser <primoz.fiser@norik.com>
+Date: Tue, 3 Nov 2026 10:03:39 +0100
+Subject: [PATCH] skcms: Extend fpu=neon-fp16 pragma scope to cover
+ run_program()
+
+GCC needs "#pragma GCC target (\"fpu=neon-fp16\")" pushed around
+F_from_Half()/Half_from_F()'s vcvt_f16_f32/vcvt_f32_f16 intrinsics on
+32-bit ARM. The matching pop_options was placed right before
+run_program(), so run_program() itself, and the always_inline
+exec_stages() it calls, are compiled under the ambient (non-fp16)
+target.
+
+exec_stages() dispatches to the Exec_* stage functions, some of which
+(half-float load/store) call Half_from_F()/F_from_Half() and therefore
+still need the pushed target. Since exec_stages() is always_inline'd
+into run_program(), GCC requires both to carry the same function-level
+target. With GCC 15 this mismatch is a hard error:
+
+  error: inlining failed in call to 'always_inline'
+  'void skcms_private::baseline::exec_stages(...)':
+  target specific option mismatch
+
+(and, once exec_stages() is brought into the pushed region on its own,
+the same error simply resurfaces one level up, on Half_from_F() itself,
+wherever it is still called from outside the pushed region.)
+
+Move pop_options from just before run_program() to the true end of the
+file, after run_program()'s closing brace, so the whole call chain
+(run_program -> exec_stages -> Exec_*) is consistently compiled under
+"fpu=neon-fp16" and no mismatch remains.
+
+Upstream-Status: Pending
+Signed-off-by: Primoz Fiser <primoz.fiser@norik.com>
+---
+ .../skia/modules/skcms/src/Transform_inl.h       | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
+
+diff --git a/chromium/third_party/skia/modules/skcms/src/Transform_inl.h b/chromium/third_party/skia/modules/skcms/src/Transform_inl.h
+index f3f01946889f..083bd5dcf1d6 100644
+--- a/chromium/third_party/skia/modules/skcms/src/Transform_inl.h
++++ b/chromium/third_party/skia/modules/skcms/src/Transform_inl.h
+@@ -1528,10 +1528,6 @@ FINAL_STAGE(store_ffff, NoCtx) {
+ 
+ #endif
+ 
+-#if defined(__GNUC__) && defined(USING_NEON_F16C) && !(defined(__aarch64__) || defined(__ARM64__) || defined(_M_ARM64))
+-#pragma GCC pop_options
+-#endif
+-
+ // NOLINTNEXTLINE(misc-definitions-in-headers)
+ void run_program(const Op* program, const void** contexts, SKCMS_MAYBE_UNUSED ptrdiff_t programSize,
+                  const char* src, char* dst, int n,
+@@ -1570,3 +1566,15 @@ void run_program(const Op* program, const void** contexts, SKCMS_MAYBE_UNUSED pt
+         memcpy((char*)dst + (size_t)i*dst_bpp, tmp, (size_t)n*dst_bpp);
+     }
+ }
++
++// exec_stages() (and, transitively through its calls to the Exec_* stage
++// functions, some of which use F_from_Half()/Half_from_F()'s NEON fp16
++// intrinsics) needs to stay under the same "fpu=neon-fp16" target pushed
++// above for GCC on 32-bit ARM. run_program() always_inline's exec_stages()
++// into itself, so GCC requires run_program() to carry a matching
++// function-level target too - keeping both inside the pushed region (and
++// popping only here, at the true end of the file) avoids a "target
++// specific option mismatch" inlining error on GCC 15.
++#if defined(__GNUC__) && defined(USING_NEON_F16C) && !(defined(__aarch64__) || defined(__ARM64__) || defined(_M_ARM64))
++#pragma GCC pop_options
++#endif
