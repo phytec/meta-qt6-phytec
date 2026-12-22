@@ -18,5 +18,6 @@ PACKAGECONFIG_GRAPHICS:am62axx = "${@bb.utils.contains('DISTRO_FEATURES', 'x11',
 PACKAGECONFIG_GRAPHICS:am62lxx = "${@bb.utils.contains('DISTRO_FEATURES', 'x11', 'xcb', '', d)} wayland no-opengl linuxfb"
 PACKAGECONFIG_GRAPHICS:j721s2 = "${GRAPHICS_NO_X11}"
 PACKAGECONFIG_GRAPHICS:j722s = "${GRAPHICS_NO_X11}"
+PACKAGECONFIG_GRAPHICS:append:mx8m-generic-bsp = " ${@bb.utils.contains('DISTRO_FEATURES', 'x11', 'xcb', '', d)}"
 PACKAGECONFIG_GRAPHICS:mx91-generic-bsp = "gbm kms"
 PACKAGECONFIG_GRAPHICS:mx93-generic-bsp = "gbm kms"
